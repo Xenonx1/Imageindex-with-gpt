@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: telegram-image-indexer
+    runtime: python
+    plan: starter
+    buildCommand: apt-get update && apt-get install -y tesseract-ocr && pip install --no-cache-dir -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - {key: API_ID, sync: false}
+      - {key: API_HASH, sync: false}
+      - {key: BOT_TOKEN, sync: false}
+      - {key: MONGODB_URL, sync: false}
+      - {key: ADMIN_ID, sync: false}
+      - {key: SESSION_STRING, sync: false}
+      - {key: PUBLIC_INLINE, value: "false"}
+      - {key: LOCAL_TAGGER, value: "true"}
+      - {key: AI_DELAY, value: "2"}
